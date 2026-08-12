@@ -1,0 +1,371 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    overflow: hidden;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-family: 'Poppins', sans-serif;
+
+    background:
+        radial-gradient(circle at top left, #3b183d, transparent 40%),
+        linear-gradient(135deg, #090714, #21152f);
+
+    position: relative;
+}
+
+/* =========================
+   GLOWING ORBS
+========================= */
+
+.orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.45;
+
+    animation: floating 7s ease-in-out infinite;
+}
+
+.orb1 {
+    width: 280px;
+    height: 280px;
+    background: #ff5c8a;
+
+    top: 5%;
+    left: 8%;
+}
+
+.orb2 {
+    width: 300px;
+    height: 300px;
+    background: #7c5cff;
+
+    bottom: 0;
+    right: 5%;
+}
+
+.orb3 {
+    width: 180px;
+    height: 180px;
+    background: #ff9de2;
+
+    bottom: 25%;
+    left: 35%;
+}
+
+@keyframes floating {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-25px);
+    }
+}
+
+/* =========================
+   MAIN GLASS CARD
+========================= */
+
+.card {
+    width: min(90%, 390px);
+
+    padding: 40px 30px;
+
+    text-align: center;
+
+    color: white;
+
+    background: rgba(255, 255, 255, 0.09);
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+
+    border-radius: 30px;
+
+    backdrop-filter: blur(20px);
+
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.45);
+
+    position: relative;
+    z-index: 5;
+
+    animation: cardAppear 1s ease;
+}
+
+@keyframes cardAppear {
+
+    from {
+        opacity: 0;
+        transform: scale(0.8) translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.small-text {
+    font-size: 13px;
+    opacity: 0.8;
+    margin-bottom: 12px;
+}
+
+.card h1 {
+    font-family: 'Sacramento', cursive;
+
+    font-size: 55px;
+
+    color: #ffd6e4;
+
+    margin-bottom: 10px;
+}
+
+.card p {
+    font-size: 14px;
+
+    line-height: 1.7;
+
+    opacity: 0.9;
+}
+
+/* =========================
+   BUTTON
+========================= */
+
+button {
+    border: none;
+
+    padding: 13px 28px;
+
+    margin-top: 25px;
+
+    border-radius: 50px;
+
+    font-family: 'Poppins', sans-serif;
+
+    font-size: 15px;
+
+    color: white;
+
+    background: linear-gradient(
+        135deg,
+        #ff4f81,
+        #c94bff
+    );
+
+    cursor: pointer;
+
+    box-shadow:
+        0 8px 25px rgba(255, 79, 129, 0.35);
+
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+/* =========================
+   BUTTERFLIES
+========================= */
+
+.butterfly {
+    position: absolute;
+
+    font-size: 28px;
+
+    z-index: 2;
+
+    animation: fly 12s linear infinite;
+}
+
+.b1 {
+    left: -50px;
+    top: 20%;
+
+    animation-delay: 1s;
+}
+
+.b2 {
+    left: -80px;
+    top: 65%;
+
+    animation-delay: 4s;
+}
+
+.b3 {
+    left: -60px;
+    top: 40%;
+
+    animation-delay: 7s;
+}
+
+@keyframes fly {
+
+    0% {
+        transform:
+            translateX(0)
+            translateY(0)
+            rotate(0deg);
+    }
+
+    25% {
+        transform:
+            translateX(30vw)
+            translateY(-50px)
+            rotate(15deg);
+    }
+
+    50% {
+        transform:
+            translateX(60vw)
+            translateY(60px)
+            rotate(-15deg);
+    }
+
+    75% {
+        transform:
+            translateX(90vw)
+            translateY(-40px)
+            rotate(15deg);
+    }
+
+    100% {
+        transform:
+            translateX(110vw)
+            translateY(0)
+            rotate(0deg);
+    }
+}
+
+/* =========================
+   POPUP
+========================= */
+
+.popup {
+
+    position: fixed;
+
+    inset: 0;
+
+    display: none;
+
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(0, 0, 0, 0.65);
+
+    backdrop-filter: blur(8px);
+
+    z-index: 20;
+}
+
+.popup.show {
+    display: flex;
+}
+
+.popup-card {
+
+    width: min(88%, 350px);
+
+    padding: 35px 25px;
+
+    text-align: center;
+
+    color: #333;
+
+    background: rgba(255, 255, 255, 0.95);
+
+    border-radius: 28px;
+
+    box-shadow:
+        0 20px 70px rgba(0, 0, 0, 0.5);
+
+    animation: popupOpen 0.5s ease;
+}
+
+@keyframes popupOpen {
+
+    from {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.heart {
+
+    font-size: 55px;
+
+    animation: heartbeat 1s infinite;
+}
+
+@keyframes heartbeat {
+
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+.popup-card h2 {
+
+    font-family: 'Sacramento', cursive;
+
+    font-size: 42px;
+
+    color: #ff4f81;
+
+    min-height: 55px;
+}
+
+.popup-card p {
+
+    margin-top: 10px;
+
+    line-height: 1.8;
+
+    font-size: 14px;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 500px) {
+
+    .card {
+        padding: 35px 22px;
+    }
+
+    .card h1 {
+        font-size: 48px;
+    }
+
+    .butterfly {
+        font-size: 23px;
+    }
+}
